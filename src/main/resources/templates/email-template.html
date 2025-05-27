@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Factures Traitées</title>
+    <title>Factures Non Traitées</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -47,14 +47,14 @@
     </style>
 </head>
 <body>
-<h2>Liste des factures traitées</h2>
+<h2>Liste des factures non payées</h2>
 <table border="1">
     <thead>
     <tr>
         <th>Date Échéance</th>
         <th>Date Établissement</th>
-        <th>TJM</th>
-        <th>Nb Jours</th>
+<!--        <th>TJM</th>-->
+<!--        <th>Nb Jours</th>-->
         <th>Montant HT</th>
         <th>Montant TTC</th>
         <th>Nom Fournisseur</th>
@@ -66,8 +66,8 @@
     <tr th:each="facture : ${factures}">
         <td th:text="${facture.dateEcheance}"></td>
         <td th:text="${facture.dateEtablissement}"></td>
-        <td th:text="${facture.tjm}"></td>
-        <td th:text="${facture.nbJours}"></td>
+<!--        <td th:text="${facture.tjm}"></td>-->
+<!--        <td th:text="${facture.nbJours}"></td>-->
         <td th:text="${facture.montantHT}"></td>
         <td th:text="${facture.montantTTC}"></td>
         <td th:text="${facture.nomFournisseur}"></td>

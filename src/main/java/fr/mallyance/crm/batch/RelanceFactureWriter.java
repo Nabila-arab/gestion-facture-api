@@ -26,7 +26,7 @@ public class RelanceFactureWriter implements ItemWriter<Facture> {
             System.out.println("Facture écrite : " + f.getReference());
         });
 
-        String[] emails = {"ys.shopping.ys@gmail.com"};//, "support@terra-interim.com"};
+        String[] emails = {"mallyance2025@gmail.com"};//, "support@terra-interim.com"};
 
         try {
             emailService.sendFacturesEmail(factures, emails);

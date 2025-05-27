@@ -4,16 +4,20 @@ import fr.mallyance.crm.application.facture.FactureService;
 import fr.mallyance.crm.domain.entities.Facture;
 import fr.mallyance.crm.domain.facture.FactureServicePort;
 import fr.mallyance.crm.exposition.facture.dto.FactureDto;
+import fr.mallyance.crm.exposition.facture.dto.SearchFilterDto;
 import fr.mallyance.crm.exposition.facture.mapper.FactureMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.logging.Logger;
@@ -84,6 +88,77 @@ public class FactureController {
 
         return ResponseEntity.ok(facturesDto);
     }
+
+    // c
+    @GetMapping("/search")
+    @Operation(
+            operationId = "searchFactures",
+            method = "GET",
+            summary = "Rechercher des factures",
+            description = "Permet de rechercher des factures en fonction des filtres passés"
+    )
+
+    //public ResponseEntity<List<FactureDto>> searchFactures(@ModelAttribute SearchFilterDto filtres
+    //Cela permet de retourner soit une List<FactureDto>, soit un String avec un message d’erreur.
+    public ResponseEntity<?> searchFactures(@ModelAttribute SearchFilterDto filtres
+           // @RequestParam(required = false) SearchFilterDto filtres
+           /* @RequestParam(required = false) String nomFournisseur,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) Date dateEtablissement,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) Date dateEcheance */
+    ) {
+
+        if (filtres == null) {
+            logger.warning("Filtres est null !");
+            return ResponseEntity.badRequest().build();
+        }
+        /*logger.info("Reference: " + filtres.getReference());
+        logger.info("Fournisseur: " + filtres.getNomFournisseur());
+        logger.info("Date établissement: " + filtres.getDateEtablissement());
+        logger.info("Date échéance: " + filtres.getDateEcheance());*/
+// Vérifie si tous les filtres sont vides
+        boolean tousLesFiltresVides =
+                (filtres.getReference() == null || filtres.getReference().isBlank()) &&
+                        (filtres.getNomFournisseur() == null || filtres.getNomFournisseur().isBlank()) &&
+                        filtres.getDateEtablissement() == null &&
+                        filtres.getDateEcheance() == null;
+
+        if (tousLesFiltresVides) {
+            logger.warning("Aucun critère de recherche spécifié.");
+            return ResponseEntity
+                    .status(HttpStatus.BAD_REQUEST)
+                    .body("Veuillez renseigner au moins un critère de recherche.");
+        }
+
+
+
+        List<Facture> factures = factureService.rechercherFactures(
+                filtres.getReference(),
+                filtres.getNomFournisseur(),
+                filtres.getDateEtablissement(),
+                filtres.getDateEcheance()
+        );
+
+    /*    if (factures == null) {
+            factures = new ArrayList<>();
+        }
+*/
+
+        if (factures == null || factures.isEmpty()) {
+            logger.warning("Aucune facture trouvée pour les filtres donnés.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("Aucune facture ne correspond aux critères de recherche.");
+        }
+
+        List<FactureDto> facturesDto = new ArrayList<>();
+
+        factures.forEach(facture -> facturesDto.add(factureMapper.mappToFactureDto(facture)));
+
+
+        return ResponseEntity.ok(facturesDto);
+        //return ResponseEntity.ok(Collections.emptyList());
+    }
+
+
 
     @PutMapping("/{reference}")
     @Operation(operationId = "updateFacture", method = "PUT", summary = "Mettre à jour une facture", description = "Mettre à jour une facture par sa référence passée en paramètre du service")

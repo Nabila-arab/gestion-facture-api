@@ -20,7 +20,7 @@ commit;
 
 CREATE TABLE Facture (
     id_facture INT NOT NULL,
-    refence VARCHAR(50) not NULL  primary key,
+    reference VARCHAR(50) not NULL  primary key,
     nom_fournisseur VARCHAR(100) not NULL,
     nom_client  VARCHAR(100) not NULL,
     date_etablissement date not null,

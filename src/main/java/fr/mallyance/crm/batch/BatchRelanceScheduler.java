@@ -20,8 +20,8 @@ public class BatchRelanceScheduler {
         this.factureJob = factureJob;
     }
 
-    //@Scheduled(cron = "0 0 0 * * ?") // Planification à minuit chaque jour
-    @Scheduled(cron = "0 */5 * * * ?") // Exécution toutes les 5 minutes
+    @Scheduled(cron = "0 30 12 * * ?") // Planification à minuit chaque jour
+    @Scheduled(cron = "0 */50 * * * ?") // Exécution toutes les 50 minutes
     public void runFactureJob() {
         try {
             JobParameters parameters = new JobParametersBuilder()

@@ -12,7 +12,7 @@ import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import java.util.List;
 
-@Service
+@Service("")     //batchEmailService
 public class EmailService {
 
     @Autowired
@@ -27,8 +27,8 @@ public class EmailService {
 
         // Configuration de l'email
         helper.setTo(recipientEmail);
-        helper.setSubject("Factures Traitées");
-        helper.setFrom("gpt@mallyance.fr");
+        helper.setSubject("Factures Non Traitées");
+        helper.setFrom("mallyance2025@gmail.com");//gpt@mallyance.fr
 
         // Génération du contenu HTML
         Context context = new Context();

@@ -17,4 +17,22 @@ public interface FactureRepositoryJpa extends JpaRepository<FactureEntity, Integ
     @Query("SELECT f FROM FactureEntity f WHERE f.dateEcheance <= :targetDate")
     List<FactureEntity> findByDateEcheance(@Param("targetDate") LocalDate targetDate);
 
+
+
+    @Query("""
+    SELECT f FROM FactureEntity f
+    WHERE (:reference IS NULL OR f.reference = :reference)
+      AND (:nomFournisseur IS NULL OR f.nomFournisseur = :nomFournisseur)
+      AND (:dateEtablissement IS NULL OR f.dateEtablissement = :dateEtablissement)
+      AND (:dateEcheance IS NULL OR f.dateEcheance = :dateEcheance)
+""")
+    List<FactureEntity> findByParams(
+            @Param("reference") String reference,
+            @Param("nomFournisseur") String nomFournisseur,
+            @Param("dateEtablissement") Date dateEtablissement,
+            @Param("dateEcheance") Date dateEcheance
+    );
+
+
+    List<FactureEntity> findByStatutNotAndDateEcheanceBefore(String statut, java.util.Date date);
 }
