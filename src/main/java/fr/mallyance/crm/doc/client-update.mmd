@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant FE as Frontend
+    participant CC as ClientController
+    participant CM as ClientMapper (exposition)
+    participant CS as ClientService (application)
+    participant CR as ClientRepository (infrastructure)
+
+    FE->>CC: PUT /api/clients/{raisonSociale} (ClientDto)
+    Note over CC: {raisonSociale} non utilisé dans la méthode actuelle
+    CC->>CM: mapToClient(ClientDto)
+    CM-->>CC: Client (domain)
+    CC->>CS: modifierClient(Client)
+    Note over CS: Retourne actuellement null (à implémenter)
+    CS-->>CC: null
+    Note over CC: Risque de NPE lors du mapping retour
+

@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant FE as Frontend
+    participant CC as ClientController
+    participant CS as ClientService (application)
+    participant CR as ClientRepository (infrastructure)
+    participant CM as ClientMapper (exposition)
+
+    FE->>CC: GET /api/clients
+    CC->>CS: getClients()
+    CS->>CR: findAllClients()
+    CR-->>CS: List<Client>
+    CS-->>CC: List<Client>
+    loop pour chaque Client
+        CC->>CM: mapToClientDto(Client)
+        CM-->>CC: ClientDto
+    end
+    CC-->>FE: 200 OK (List<ClientDto])
+

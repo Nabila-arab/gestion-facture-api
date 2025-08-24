@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+
+left to right direction
+
+actor Batch as batch #Silver
+
+rectangle "Système de gestion des factures (Automatisation)" as system #MintCream {
+  (Purge des factures) #Lavender
+  (Relance facture) #LightYellow
+}
+
+batch --> (Purge des factures)
+batch --> (Relance facture)
+
+(Purge des factures) .up.> (Gestion des factures) : inclut
+(Relance facture) .up.> (Gestion des factures) : inclut
+
+note right of batch
+Ces use cases sont automatisés et déclenchés par un batch planifié.
+end note
+
+@enduml
+

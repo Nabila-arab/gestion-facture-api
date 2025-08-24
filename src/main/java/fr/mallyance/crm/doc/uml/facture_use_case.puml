@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+
+left to right direction
+
+actor Utilisateur
+
+rectangle "Système de gestion des factures" as system #MintCream {
+  (Authentification) #LightBlue
+  (Ajouter une facture) #HoneyDew
+  (Consulter les factures) #HoneyDew
+  (Rechercher des factures) #HoneyDew
+  (Mettre à jour une facture) #HoneyDew
+  (Supprimer une facture) #HoneyDew
+}
+
+Utilisateur --> (Authentification)
+(Authentification) --> (Ajouter une facture)
+(Authentification) --> (Consulter les factures)
+(Authentification) --> (Rechercher des factures)
+(Authentification) --> (Mettre à jour une facture)
+(Authentification) --> (Supprimer une facture)
+
+(Ajouter une facture) .up.> (Gestion des factures) : inclut
+(Consulter les factures) .up.> (Gestion des factures) : inclut
+(Rechercher des factures) .up.> (Gestion des factures) : inclut
+(Mettre à jour une facture) .up.> (Gestion des factures) : inclut
+(Supprimer une facture) .up.> (Gestion des factures) : inclut
+
+note right of (Authentification)
+L'authentification est assurée par l'application avant l'accès aux cas d'utilisation facture.
+end note
+
+@enduml

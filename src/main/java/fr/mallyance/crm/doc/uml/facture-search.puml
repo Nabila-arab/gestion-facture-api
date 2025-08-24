@@ -1,0 +1,27 @@
+@startuml
+title Recherche de factures - GET /api/factures/search
+participant "Frontend" as FE
+participant "FactureController" as FC
+participant "FactureService (application)" as FS
+participant "FactureRepository (infrastructure)" as FR
+participant "FactureMapper (exposition)" as FM
+
+FE -> FC : GET /api/factures/search?reference&nomFournisseur&dateEtablissement&dateEcheance
+alt filtres absents ou vides
+  FC --> FE : 400 BAD_REQUEST ("Veuillez renseigner au moins un critère de recherche.")
+else filtres présents
+  FC -> FS : rechercherFactures(reference, nomFournisseur, dateEtablissement, dateEcheance)
+  FS -> FR : findFacturesByParams(...)
+  FR --> FS : List<Facture> | []
+  alt aucune facture trouvée
+    FC --> FE : 404 NOT_FOUND ("Aucune facture ne correspond aux critères de recherche.")
+  else au moins une facture
+    loop pour chaque Facture
+      FC -> FM : mappToFactureDto(Facture)
+      FM --> FC : FactureDto
+    end
+    FC --> FE : 200 OK (List<FactureDto>)
+  end
+end
+@enduml
+

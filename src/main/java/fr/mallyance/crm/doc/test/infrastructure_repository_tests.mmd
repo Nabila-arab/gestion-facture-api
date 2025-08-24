@@ -1,0 +1,25 @@
+flowchart TD
+    A[Préparation du contexte de test] --> B[Initialisation du repository]
+    B --> C[Insertion de données de test]
+    C --> D[Appel des méthodes du repository]
+    D --> E[Assertions sur les résultats]
+    E --> F[Validation de la persistance et des requêtes]
+    F --> G[Exemples : save, findById, findAll, delete]
+
+    H[Configurer le contexte avec @DataJpaTest]:::explication
+    I[Injection du repository avec @Autowired]:::explication
+    J[Sauvegarde d'une entité avec save]:::explication
+    K[Recherche d'une entité avec findById]:::explication
+    L[Assertion sur le résultat avec assertTrue]:::explication
+    M[Comparaison des valeurs avec assertEquals]:::explication
+    N[Suppression d'une entité avec deleteById]:::explication
+
+    A --> H
+    B --> I
+    C --> J
+    D --> K
+    E --> L
+    F --> M
+    G --> N
+
+    classDef explication fill:#fff,stroke:#333,color:#111,stroke-width:2px;

@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+
+A --> B : Définition du contexte de test
+B --> C : Mock des dépendances du contrôleur
+C --> D : Simulation des requêtes HTTP avec MockMvc
+D --> E : Assertions sur les réponses HTTP
+E --> F : Validation du comportement du contrôleur
+F --> G : Couverture des cas d'utilisation principaux
+G --> H : Exemples : POST, GET, PUT, DELETE
+
+note right of A #LightBlue
+Utilisation de @WebMvcTest
+end note
+note right of B #LightGreen
+Mock des services avec @MockBean
+end note
+note right of C #Yellow
+Simulation d'une requête avec mockMvc.perform
+end note
+note right of D #Orange
+Assertion sur la réponse avec andExpect
+end note
+note right of E #Pink
+Validation du comportement avec verify
+end note
+note right of F #Lavender
+Test de chaque endpoint REST
+end note
+note right of G #LightGray
+Exemples : test POST, test GET, test PUT, test DELETE
+end note
+
+@enduml

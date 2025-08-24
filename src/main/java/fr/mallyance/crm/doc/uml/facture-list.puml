@@ -1,0 +1,20 @@
+@startuml
+title Liste des factures - GET /api/factures
+participant "Frontend" as FE
+participant "FactureController" as FC
+participant "FactureService (application)" as FS
+participant "FactureRepository (infrastructure)" as FR
+participant "FactureMapper (exposition)" as FM
+
+FE -> FC : GET /api/factures
+FC -> FS : getFactures()
+FS -> FR : findAllFactures()
+FR --> FS : List<Facture>
+FS --> FC : List<Facture>
+loop pour chaque Facture
+  FC -> FM : mappToFactureDto(Facture)
+  FM --> FC : FactureDto
+end
+FC --> FE : 200 OK (List<FactureDto>)
+@enduml
+

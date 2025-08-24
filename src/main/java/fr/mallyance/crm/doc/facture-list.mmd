@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant FE as Frontend
+    participant FC as FactureController
+    participant FS as FactureService (application)
+    participant FR as FactureRepository (infrastructure)
+    participant FM as FactureMapper (exposition)
+
+    FE->>FC: GET /api/factures
+    FC->>FS: getFactures()
+    FS->>FR: findAllFactures()
+    FR-->>FS: List<Facture>
+    FS-->>FC: List<Facture>
+    loop pour chaque Facture
+        FC->>FM: mappToFactureDto(Facture)
+        FM-->>FC: FactureDto
+    end
+    FC-->>FE: 200 OK (List<FactureDto>)
+

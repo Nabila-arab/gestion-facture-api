@@ -1,0 +1,30 @@
+@startuml
+title Mise à jour d’une facture - PUT /api/factures/{reference}
+participant "Frontend" as FE
+participant "FactureController" as FC
+participant "FactureMapper (exposition)" as FM
+participant "FactureService (application)" as FS
+participant "FactureRepository (infrastructure)" as FR
+
+FE -> FC : PUT /api/factures/{reference} (FactureDto)
+note over FC
+Le path variable {reference} n’est pas utilisé dans la méthode actuelle
+end note
+FC -> FM : mappToFacture(FactureDto)
+FM --> FC : Facture (domaine)
+FC -> FS : modifierFacture(Facture)
+alt facture existante (recherche par ID)
+  FS -> FR : updateFacture(Facture)
+  FR --> FS : Facture mise à jour
+  FS --> FC : Facture
+  FC -> FM : mappToFactureDto(Facture)
+  FM --> FC : FactureDto
+  FC --> FE : 200 OK (FactureDto)
+else facture introuvable
+  FS --> FC : null
+  note over FC
+  À gérer: renvoyer 404/400 pour éviter un NPE
+  end note
+end
+@enduml
+

@@ -1,0 +1,20 @@
+@startuml
+title Création d’un client - POST /api/clients
+participant "Frontend" as FE
+participant "ClientController" as CC
+participant "ClientMapper (exposition)" as CM
+participant "ClientService (application)" as CS
+participant "ClientRepository (infrastructure)" as CR
+
+FE -> CC : POST /api/clients (ClientDto)
+CC -> CM : mapToClient(ClientDto)
+CM --> CC : Client (domaine)
+CC -> CS : ajouterClient(Client)
+CS -> CR : addClient(Client)
+CR --> CS : Client (persisté)
+CS --> CC : Client
+CC -> CM : mapToClientDto(Client)
+CM --> CC : ClientDto
+CC --> FE : 200 OK (ClientDto)
+@enduml
+

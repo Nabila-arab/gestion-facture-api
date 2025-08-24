@@ -1,0 +1,25 @@
+flowchart TD
+    A[Définition du contexte de test] --> B[Mock des dépendances du contrôleur]
+    B --> C[Simulation des requêtes HTTP avec MockMvc]
+    C --> D[Assertions sur les réponses HTTP]
+    D --> E[Validation du comportement du contrôleur]
+    E --> F[Couverture des cas d'utilisation principaux]
+    F --> G[Exemples : POST, GET, PUT, DELETE]
+
+    H[Utilisation de @WebMvcTest]:::explication
+    I[Mock des services avec @MockBean]:::explication
+    J[Simulation d'une requête avec mockMvc.perform]:::explication
+    K[Assertion sur la réponse avec andExpect]:::explication
+    L[Validation du comportement avec verify]:::explication
+    M[Test de chaque endpoint REST]:::explication
+    N[Exemples : test POST, test GET, test PUT, test DELETE]:::explication
+
+    A --> H
+    B --> I
+    C --> J
+    D --> K
+    E --> L
+    F --> M
+    G --> N
+
+    classDef explication fill:#fff,stroke:#333,color:#111,stroke-width:2px;

@@ -1,0 +1,20 @@
+@startuml
+title Création d’une facture - POST /api/factures
+participant "Frontend" as FE
+participant "FactureController" as FC
+participant "FactureMapper (exposition)" as FM
+participant "FactureService (application)" as FS
+participant "FactureRepository (infrastructure)" as FR
+
+FE -> FC : POST /api/factures (FactureDto)
+FC -> FM : mappToFacture(FactureDto)
+FM --> FC : Facture (domaine)
+FC -> FS : ajouterFacture(Facture)
+FS -> FR : addFacture(Facture)
+FR --> FS : Facture (persistée)
+FS --> FC : Facture
+FC -> FM : mappToFactureDto(Facture)
+FM --> FC : FactureDto
+FC --> FE : 200 OK (FactureDto)
+@enduml
+

@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant FE as Frontend
+    participant FC as FactureController
+    participant FM as FactureMapper (exposition)
+    participant FS as FactureService (application)
+    participant FR as FactureRepository (infrastructure)
+
+    FE->>FC: POST /api/factures (FactureDto)
+    FC->>FM: mappToFacture(FactureDto)
+    FM-->>FC: Facture (domaine)
+    FC->>FS: ajouterFacture(Facture)
+    FS->>FR: addFacture(Facture)
+    FR-->>FS: Facture (persistée)
+    FS-->>FC: Facture
+    FC->>FM: mappToFactureDto(Facture)
+    FM-->>FC: FactureDto
+    FC-->>FE: 200 OK (FactureDto)
+

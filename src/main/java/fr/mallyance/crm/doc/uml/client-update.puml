@@ -1,0 +1,24 @@
+@startuml
+title Mise à jour d’un client - PUT /api/clients/{raisonSociale}
+participant "Frontend" as FE
+participant "ClientController" as CC
+participant "ClientMapper (exposition)" as CM
+participant "ClientService (application)" as CS
+participant "ClientRepository (infrastructure)" as CR
+
+FE -> CC : PUT /api/clients/{raisonSociale} (ClientDto)
+note over CC
+{raisonSociale} n’est pas utilisé dans la méthode actuelle
+end note
+CC -> CM : mapToClient(ClientDto)
+CM --> CC : Client (domaine)
+CC -> CS : modifierClient(Client)
+note over CS
+Retourne actuellement null (méthode à implémenter)
+end note
+CS --> CC : null
+note over CC
+Risque de NullPointerException lors du mapping retour
+end note
+@enduml
+

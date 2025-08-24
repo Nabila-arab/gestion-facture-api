@@ -1,0 +1,20 @@
+@startuml
+title Liste des clients - GET /api/clients
+participant "Frontend" as FE
+participant "ClientController" as CC
+participant "ClientService (application)" as CS
+participant "ClientRepository (infrastructure)" as CR
+participant "ClientMapper (exposition)" as CM
+
+FE -> CC : GET /api/clients
+CC -> CS : getClients()
+CS -> CR : findAllClients()
+CR --> CS : List<Client>
+CS --> CC : List<Client>
+loop pour chaque Client
+  CC -> CM : mapToClientDto(Client)
+  CM --> CC : ClientDto
+end
+CC --> FE : 200 OK (List<ClientDto>)
+@enduml
+

@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant FE as Frontend
+    participant FC as FactureController
+    participant FM as FactureMapper (exposition)
+    participant FS as FactureService (application)
+    participant FR as FactureRepository (infrastructure)
+
+    FE->>FC: GET /api/factures/search?reference&nomFournisseur&dateEtablissement&dateEcheance
+    alt filtres absents ou vides
+        FC-->>FE: 400 BAD_REQUEST (message)
+    else filtres présents
+        FC->>FS: rechercherFactures(...)
+        FS->>FR: findFacturesByParams(...)
+        FR-->>FS: List<Facture> | []
+        alt aucune facture
+            FC-->>FE: 404 NOT_FOUND (message)
+        else au moins une facture
+            loop pour chaque Facture
+                FC->>FM: mappToFactureDto(Facture)
+                FM-->>FC: FactureDto
+            end
+            FC-->>FE: 200 OK (List<FactureDto>)
+        end
+    end
+

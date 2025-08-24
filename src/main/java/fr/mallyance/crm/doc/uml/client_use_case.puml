@@ -1,0 +1,40 @@
+@startuml
+!theme plain
+
+left to right direction
+
+actor Utilisateur
+
+rectangle "Système de gestion des clients" as system #MintCream {
+  (Authentification) #LightBlue
+  (Ajouter un client) #HoneyDew
+  (Consulter les clients) #HoneyDew
+  (Rechercher des clients) #HoneyDew
+  (Mettre à jour un client) #HoneyDew
+  (Supprimer un client) #HoneyDew
+  (Purge des clients) #Lavender
+  (Relance client) #LightYellow
+}
+
+Utilisateur --> (Authentification)
+(Authentification) --> (Ajouter un client)
+(Authentification) --> (Consulter les clients)
+(Authentification) --> (Rechercher des clients)
+(Authentification) --> (Mettre à jour un client)
+(Authentification) --> (Supprimer un client)
+(Authentification) --> (Purge des clients)
+(Authentification) --> (Relance client)
+
+(Ajouter un client) .up.> (Gestion des clients) : inclut
+(Consulter les clients) .up.> (Gestion des clients) : inclut
+(Rechercher des clients) .up.> (Gestion des clients) : inclut
+(Mettre à jour un client) .up.> (Gestion des clients) : inclut
+(Supprimer un client) .up.> (Gestion des clients) : inclut
+(Purge des clients) .up.> (Gestion des clients) : inclut
+(Relance client) .up.> (Gestion des clients) : inclut
+
+note right of (Authentification)
+L'authentification est assurée par l'application avant l'accès aux cas d'utilisation client.
+end note
+
+@enduml

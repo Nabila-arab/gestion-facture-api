@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant FE as Frontend
+    participant CC as ClientController
+    participant CM as ClientMapper (exposition)
+    participant CS as ClientService (application)
+    participant CR as ClientRepository (infrastructure)
+
+    FE->>CC: POST /api/clients (ClientDto)
+    CC->>CM: mapToClient(ClientDto)
+    CM-->>CC: Client (domain)
+    CC->>CS: ajouterClient(Client)
+    CS->>CR: addClient(Client)
+    CR-->>CS: Client (persisté)
+    CS-->>CC: Client
+    CC->>CM: mapToClientDto(Client)
+    CM-->>CC: ClientDto
+    CC-->>FE: 200 OK (ClientDto)
+

@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant FE as Frontend
+    participant FC as FactureController
+    participant FM as FactureMapper (exposition)
+    participant FS as FactureService (application)
+    participant FR as FactureRepository (infrastructure)
+
+    FE->>FC: PUT /api/factures/{reference} (FactureDto)
+    Note over FC: {reference} non utilisé dans la méthode actuelle
+    FC->>FM: mappToFacture(FactureDto)
+    FM-->>FC: Facture (domaine)
+    FC->>FS: modifierFacture(Facture)
+    alt Facture trouvée par ID
+        FS->>FR: updateFacture(Facture)
+        FR-->>FS: Facture mise à jour
+        FS-->>FC: Facture
+        FC->>FM: mappToFactureDto(Facture)
+        FM-->>FC: FactureDto
+        FC-->>FE: 200 OK (FactureDto)
+    else Aucune facture
+        FS-->>FC: null
+        Note over FC: Risque de NPE si non géré
+    end
+
