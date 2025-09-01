@@ -1,0 +1,72 @@
+@startuml
+left to right direction
+skinparam backgroundColor White
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam ArrowColor Black
+skinparam DefaultFontName Arial
+
+package "Exposition (adapters entrants)" as Expo {
+  [FactureController] <<component>>
+  [SecurityFilter] <<component>>
+  interface IFactureUseCase
+
+  FactureController --> IFactureUseCase : REST
+  SecurityFilter -[dashed]-> FactureController : AuthZ/AuthN
+}
+
+package "Application (cas d'utilisation)" as App {
+  [FactureService] <<component>>
+  interface FactureRepositoryPort
+  interface MailPort
+
+  IFactureUseCase <|.. FactureService
+  FactureService --> FactureRepositoryPort
+  FactureService ..> MailPort : envoi
+}
+
+package "Domaine" as Domain {
+  class Facture
+  [ReglesMetier] <<component>>
+
+  FactureService ..> Facture
+  FactureService ..> ReglesMetier
+}
+
+package "Infrastructure (adapters sortants)" as Infra {
+  [FactureRepositoryJpa] <<component>>
+  [MailAdapter] <<component>>
+  database "PostgreSQL" as Db
+  [SMTP] as Smtp
+
+  FactureRepositoryPort <|.. FactureRepositoryJpa
+  MailPort <|.. MailAdapter
+
+  FactureRepositoryJpa --> Db
+  MailAdapter --> Smtp
+}
+
+cloud "Batch" as Batch {
+  [RelanceJob] <<component>>
+  [PurgeJob] <<component>>
+}
+
+RelanceJob ..> FactureService : ports applicatifs
+PurgeJob ..> FactureService : ports applicatifs
+
+note top of App
+Ports entrants/sortants: le service implémente IFactureUseCase
+et consomme FactureRepositoryPort + MailPort.
+end note
+
+note right of Expo
+REST WebMVC pour l'exposition. Sécurité en frontal.
+end note
+
+note bottom of Infra
+Implémentations concrètes orientées techno (JPA, SMTP, DB).
+end note
+
+@enduml
+

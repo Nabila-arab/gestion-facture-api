@@ -1,0 +1,60 @@
+@startuml
+title Relance automatique des factures (J-3)
+
+skinparam backgroundColor White
+skinparam shadowing false
+skinparam sequenceArrowColor Black
+skinparam SequenceMessageAlign center
+skinparam participantBorderColor Black
+skinparam participantBackgroundColor White
+skinparam DefaultFontName Arial
+
+actor Scheduler as SCH
+participant "JobLauncher" as JL
+participant "relanceFactureJob" as JOB
+participant "factureStep" as STEP
+participant "ItemReader<Facture>" as READER
+participant "ItemProcessor<Facture, Facture>" as PROC
+participant "ItemWriter<Facture>" as WRITER
+participant "FactureRepository" as REPO
+participant "MailAdapter" as MAIL
+collections "SMTP/Email" as SMTP
+
+SCH -> JL : Déclenchement CRON
+JL -> JOB : run(relanceFactureJob)
+JOB -> STEP : start()
+
+note over READER,REPO
+Filtrage J-3:
+- statut ∈ {EMISE, EN_ATTENTE}
+- dateEcheance = today + 3 jours
+end note
+
+loop pour chaque chunk
+  STEP -> READER : read()
+  READER -> REPO : findByDateEcheanceAndStatut(now+3, ELIgible)
+  REPO --> READER : Liste<Facture> / null si fin
+
+  alt Facture trouvée
+    STEP -> PROC : process(facture)
+    PROC -> PROC : Vérif. règles (déjà relancée? opt-out?)
+    PROC --> STEP : factureÀRelancer
+
+    STEP -> WRITER : write(factureÀRelancer*)
+    WRITER -> MAIL : envoyerEmailRelance(facture)
+    MAIL -> SMTP : send(email)
+    SMTP --> MAIL : 250 OK
+    WRITER -> REPO : save(maj statut/dateDerniereRelance)
+  else Fin de lecture (null)
+    READER --> STEP : null
+    STEP --> JOB : COMPLETE
+  end
+end
+
+alt Erreur envoi e-mail
+  MAIL --> WRITER : exception
+  WRITER -> STEP : marquer rollback du chunk
+  STEP -> JOB : Retry/backoff selon config
+end
+
+@enduml
